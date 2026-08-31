@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Vale</title>
+
+  <!-- Importamos únicamente la fuente vaquera Rye -->
+  <link href="https://fonts.googleapis.com/css2?family=Rye&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      width: 100%;
+      height: 100%;
+    }
+
+    body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      padding: 5px 12px;
+      font-family: 'Rye', cursive;
+      line-height: 1.2;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+
+      /* 🖼️ FONDO: Imagen centrada con los costados en color morado exacto de los botones (#8e44ad) */
+      background-image: url('fondo.jpg');
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: #8e44ad; 
+    }
+
+    /* 👻 TARJETA / CONTENEDOR PRINCIPAL QUE ENmarca EL PAISAJE */
+    .card {
+      position: relative; 
+      background: transparent;
+      padding: 0;
+      width: 100%;
+      max-width: 320px;
+      height: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-top: 40px;
+      gap: 6px;
+      z-index: 2;
+      margin-left: auto;
+      margin-right: auto;
+      
+    }
+
+    @keyframes fadeIn {
+      0% {
+        opacity: 0;
+        transform: translateY(15px) scale(.9);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* 🤠 TÍTULO PRINCIPAL */
+    h1 {
+      margin: 0;
+      font-size: clamp(0.95rem, 3.8vw, 1.25rem);
+      letter-spacing: 0.5px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9), 0 0 8px rgba(0, 0, 0, 0.8);
+      opacity: 0;
+      animation: fadeIn 1s forwards, float 4s infinite;
+      animation-delay: .5s, 1.5s;
+    }
+
+    /* 📸 FOTO PRINCIPAL */
+    .foto {
+      width: 100%;
+      max-width: 210px;
+      max-height: 20vh;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid white;
+      box-shadow: 0 0 15px rgba(0, 0, 0, .7), 0 0 20px #d4a5f7;
+      opacity: 0;
+      animation: fadeIn 1s forwards, float 4s infinite;
+      animation-delay: 2s, 3s;
+      transition: .3s;
+    }
+
+    .foto:hover {
+      transform: scale(1.03);
+    }
+
+    /* 🐶 SNOOPY MÁS GRANDE DENTRO DEL PAISAJE (Esquina inferior derecha) */
+    .snoopy-saludo {
+      position: absolute;
+      bottom: 80px;  /* Pegado al piso inferior del cuadro */
+      right: -25px;  /* Pegado a la derecha del cuadro */
+      width: 110px;  /* ¡Aumentado de tamaño para que luzca excelente! */
+      z-index: 5;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.6));
+      
+      transform-origin: bottom center;
+      animation: saludarDerechaDentro 2.5s ease-in-out infinite;
+    }
+
+    @keyframes saludarDerechaDentro {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      25% { transform: rotate(4deg) translateY(-2px); }
+      75% { transform: rotate(-4deg) translateY(0); }
+    }
+
+    /* 🎵🎁 BOTONES MORADOS */
+    .btn-container {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: nowrap;
+      width: 100%;
+      max-width: 250px;
+      margin-top: 2px;
+    }
+
+    #play-btn,
+    #surprise-btn {
+      position: relative;
+      overflow: hidden;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(45deg, #9b59b6, #8e44ad);
+      color: white;
+      font-family: 'Rye', cursive;
+      font-size: 0.75rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, .6);
+      opacity: 0;
+      animation: buttonAppear 1s forwards, buttonFloat 3s infinite;
+      flex: 1;
+    }
+
+    #play-btn { animation-delay: 3.8s, 4.8s; }
+    #surprise-btn { animation-delay: 4.1s, 5.1s; }
+
+    @keyframes buttonAppear {
+      from {
+        opacity: 0;
+        transform: scale(.5) translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes buttonFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    #play-btn:hover,
+    #surprise-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #d4a5f7;
+    }
+
+    #play-btn:active,
+    #surprise-btn:active {
+      transform: scale(.95);
+    }
+
+    /* 🎉 CONFETI MORADO */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      z-index: 3;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) rotate(0); }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* 🎈 GLOBOS MORADOS */
+    .balloon {
+      position: fixed;
+      bottom: -90px;
+      width: 30px;
+      height: 40px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 3;
+      animation: balloonUp linear forwards;
+    }
+
+    .balloon::before {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.45);
+      border-radius: 50%;
+      left: 5px;
+      top: 5px;
+      transform: rotate(30deg);
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: 2px;
+      height: 20px;
+      background: rgba(255, 255, 255, 0.7);
+      transform: translateX(-50%);
+    }
+
+    @keyframes balloonUp {
+      0% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-120vh);
+        opacity: 0;
+      }
+    }
+
+    /* 🎁 MODAL MORADO */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      background: rgba(0, 0, 0, .85);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .modal-content {
+      background: rgba(142, 68, 173, .98);
+      padding: 20px 16px;
+      border-radius: 25px;
+      width: 100%;
+      max-width: 380px;
+      max-height: 90vh;
+      max-height: 90dvh;
+      overflow-y: auto;
+      color: white;
+      animation: bounceIn .6s;
+      box-shadow: 0 0 30px rgba(0, 0, 0, .6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @keyframes bounceIn {
+      0% {
+        transform: scale(.5);
+        opacity: 0;
+      }
+      60% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .modal-content img {
+      width: 100%;
+      max-width: 190px;
+      max-height: 24vh;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 3px solid white;
+      box-shadow: 0 0 20px rgba(0, 0, 0, .35);
+      animation: float 2s infinite;
+      margin-bottom: 10px;
+    }
+
+    .modal-content h2 {
+      margin-top: 0;
+      margin-bottom: 8px;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-content p {
+      font-size: 0.8rem;
+      line-height: 1.35;
+      margin-top: 0;
+      margin-bottom: 10px;
+      padding: 0 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .modal-content .firma {
+      font-size: 0.9rem;
+      margin-top: 8px;
+      margin-bottom: 6px;
+    }
+
+    .close-btn {
+      margin-top: 6px;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 12px;
+      background: white;
+      color: #8e44ad;
+      font-family: 'Rye', cursive;
+      font-size: 0.8rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    /* 📱 OPTIMIZACIÓN PANTALLAS PEQUEÑAS */
+    @media(max-width: 480px) {
+      .card {
+        gap: 6px;
+      }
+      h1 { font-size: 1.05rem; }
+      #play-btn, #surprise-btn { padding: 8px 6px; font-size: 0.72rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <!-- 🐶 SNOOPY GRANDE Y SALUDANDO A LA DERECHA -->
+    <img src="snoopy.png" alt="Snoopy saludando" class="snoopy-saludo">
+
+    <h1>Feliz cumpleeee, Valeeee 🥳🎉</h1>
+
+    <!-- 📸 FOTO PRINCIPAL -->
+    <img src="foto.jpg" alt="Vale" class="foto">
+
+    <div class="btn-container">
+      <button id="play-btn" onclick="toggleMusic()">Reproducir 🎵</button>
+      <button id="surprise-btn" onclick="showSurprise()">Toca aquí 🎁</button>
+    </div>
+  </div>
+
+  <!-- 🎁 MODAL SORPRESA -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <h2>Valeeeeee ,</h2>
+      <img src="foto2.jpg" alt="Vale">
+      
+      <p>
+        ¡Muchaaaas felicidadeeees! <br><br>     
+        Que Diosito y la Virgencita te concedan muchos años más,
+        llenos de salud, bendiciones y momentos que te hagan sonreír siempreeee :)
+      </p>
+      
+      <p>
+        Disfruta muchísimo tu díaaaa, porque te lo mereceeees 🙌
+      </p>
+
+      <p class="firma">
+        <strong>Con cariño, Erick 🫶</strong>
+      </p>
+
+      <button class="close-btn" onclick="closeModal()">Cerrar</button>
+    </div>
+  </div>
+
+  <audio id="musica" src="musica.mp3" loop></audio>
+
+  <script>
+    /* 🎉 CONFETI MORADO */
+    const colors = [
+      "#d8b4fe",
+      "#a569bd",
+      "#8e44ad",
+      "#c39bd3",
+    ];
+
+    function createConfetti() {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * innerWidth + "px";
+      c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      let size = 4 + Math.random() * 8;
+      c.style.width = size + "px";
+      c.style.height = size + "px";
+      c.style.borderRadius = "50%";
+      c.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(c);
+
+      c.addEventListener("animationend", () => c.remove());
+    }
+
+    /* 🎈 GLOBOS MORADOS */
+    const balloonColors = [
+      "#a855f7",
+      "#7e22ce",
+      "#9b59b6",
+      "#c084fc"
+    ];
+
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.className = "balloon";
+      
+      balloon.style.left = Math.random() * (window.innerWidth - 40) + "px";
+      
+      const color = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+      balloon.style.backgroundColor = color;
+      balloon.style.boxShadow = `0 0 10px ${color}`;
+
+      const scale = 0.7 + Math.random() * 0.4;
+      balloon.style.transform = `scale(${scale})`;
+
+      balloon.style.animationDuration = (6 + Math.random() * 4) + "s";
+
+      document.body.appendChild(balloon);
+      balloon.addEventListener("animationend", () => balloon.remove());
+    }
+
+    /* GENERACIÓN CONSTANTE (Solo Confetti y Globos) */
+    setInterval(createConfetti, 300);
+    setInterval(createBalloon, 1200);
+
+    /* 🎁 ABRIR SORPRESA */
+    function showSurprise() {
+      document.getElementById("modal").style.display = "flex";
+      for (let i = 0; i < 50; i++) {
+        setTimeout(createConfetti, i * 20);
+      }
+    }
+
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    window.onclick = function (e) {
+      const modal = document.getElementById("modal");
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    };
+
+    /* 🎵 MÚSICA */
+    function toggleMusic() {
+      const audio = document.getElementById("musica");
+      const btn = document.getElementById("play-btn");
+
+      if (audio.paused) {
+        audio.play();
+        btn.innerHTML = "Pausar ⏸️";
+      } else {
+        audio.pause();
+        btn.innerHTML = "Reproducir 🎵";
+      }
+    }
+  </script>
+
+</body>
+
+</html>
